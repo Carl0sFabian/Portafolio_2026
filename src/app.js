@@ -483,7 +483,7 @@ window.PF = { lab: 0, ready: false };
 
 
   function setupGithub() {
-    var U = 'Carl0sFabian', box = $('#ghRepos');
+    var U = 'Carl0sFabian', box = $('#ghRepos'), PIN = [], HIDE = ['portafolio_2026', 'carl0sfabian.github.io', 'dev-portafolio'];
     if (!box || !window.fetch) return;
     var COL = { JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572a5', HTML: '#e34c26', CSS: '#7c5cff', Vue: '#41b883', Java: '#b07219', 'C#': '#178600', Jupyter: '#da5b0b', 'Jupyter Notebook': '#da5b0b', Dart: '#00b4ab', Kotlin: '#a97bff', PHP: '#4f5d95', SCSS: '#c6538c' };
     function ok(r) { if (!r.ok) throw 0; return r.json(); }
@@ -503,7 +503,10 @@ window.PF = { lab: 0, ready: false };
         $('#ghLegend').innerHTML = keys.map(function (k) { return '<li style="--c:' + (COL[k] || '#ff8a1f') + '">' + k + ' ' + Math.round(langs[k] / tot * 100) + '%</li>'; }).join('');
         $('#ghLang').hidden = false;
       }
-      box.innerHTML = repos.slice(0, 6).map(function (r) {
+      var pin = PIN.map(function (n) { return n.toLowerCase(); }), hide = HIDE.map(function (n) { return n.toLowerCase(); });
+      var show = repos.filter(function (r) { return hide.indexOf(r.name.toLowerCase()) < 0; });
+      show.sort(function (x, y) { var i = pin.indexOf(x.name.toLowerCase()), j = pin.indexOf(y.name.toLowerCase()); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+      box.innerHTML = show.slice(0, 6).map(function (r) {
         var d = (r.description || 'Repositorio en GitHub').replace(/[<>&]/g, '');
         return '<a class="gh-r" href="' + r.html_url + '" target="_blank" rel="noopener" data-cursor="Abrir"><h4>' + r.name.replace(/[<>&]/g, '') + '</h4><p>' + d + '</p><small>' + (r.language ? '<span><i style="--c:' + (COL[r.language] || '#ff8a1f') + '"></i>' + r.language + '</span>' : '') + '<span>★ ' + r.stargazers_count + '</span></small></a>';
       }).join('');
