@@ -15,11 +15,11 @@ window.PF = { lab: 0, ready: false };
     { id: 'edubridgeredes', title: 'Dashboard de Redes', kind: 'Redes · IoT', img: 'img/edubridgeredes.webp', desc: 'Panel de monitoreo con simulación de red en Cisco Packet Tracer, control de acceso por lector QR y asistencia por tarjetas RFID, conectado a una API REST en PHP.', tags: ['JavaScript', 'PHP', 'Cisco', 'HTML', 'CSS'], live: 'https://front-end-redes.vercel.app/', src: 'https://github.com/Carl0sFabian/FrontEnd-Redes' }
   ];
   var MORE = [
-    { title: 'K-i-b-o Platform', img: 'img/kibo.webp', tags: ['HTML', 'CSS', 'JavaScript', 'Python'], live: 'https://carl0sfabian.github.io/ChatBot_IA/login.html' },
-    { title: 'Inspira-Voc Platform', img: 'img/inspiravoc.webp', tags: ['Angular', 'Node', 'HTML', 'CSS'], live: 'https://inspira-voc-v4.netlify.app/login' },
-    { title: 'Zona de Dibujo', img: 'img/zonadibujo.webp', tags: ['Python', 'TensorFlow', 'JavaScript'], live: 'https://carl0sfabian.pythonanywhere.com/' },
-    { title: 'App E-Wallet', img: 'img/ewallet.webp', tags: ['TypeScript', 'Java', 'JavaScript'], live: 'https://ewallet-2023.web.app/auth' },
-    { title: 'Dashboard Analytics', img: 'img/dashboard.webp', tags: ['HTML', 'CSS', 'Python'], live: 'https://fds-2025-1-260.onrender.com/' }
+    { title: 'K-i-b-o Platform', kind: 'Chatbot · IA', desc: 'Plataforma web con asistente de chat con inteligencia artificial y acceso de usuarios.', img: 'img/kibo.webp', tags: ['HTML', 'CSS', 'JavaScript', 'Python'], live: 'https://carl0sfabian.github.io/ChatBot_IA/login.html' },
+    { title: 'Inspira-Voc Platform', kind: 'Plataforma web', desc: 'Plataforma web con inicio de sesión, construida con Angular y Node.', img: 'img/inspiravoc.webp', tags: ['Angular', 'Node', 'HTML', 'CSS'], live: 'https://inspira-voc-v4.netlify.app/login' },
+    { title: 'Zona de Dibujo', kind: 'IA · Web', desc: 'Aplicación web de dibujo con redes neuronales entrenadas con TensorFlow.', img: 'img/zonadibujo.webp', tags: ['Python', 'TensorFlow', 'JavaScript'], live: 'https://carl0sfabian.pythonanywhere.com/' },
+    { title: 'App E-Wallet', kind: 'Fintech', desc: 'Billetera electrónica web con autenticación de usuarios.', img: 'img/ewallet.webp', tags: ['TypeScript', 'Java', 'JavaScript'], live: 'https://ewallet-2023.web.app/auth' },
+    { title: 'Dashboard Analytics', kind: 'Análisis de datos', desc: 'Panel de análisis con visualizaciones de datos, hecho con Python.', img: 'img/dashboard.webp', tags: ['HTML', 'CSS', 'Python'], live: 'https://fds-2025-1-260.onrender.com/' }
   ];
   var CERTS = [
     { t: 'Advanced Topics and Future Trends in Database Technologies', i: 'University of Colorado Boulder', d: 'Junio 2026', l: 'img/colorado.svg', c: '#cfb87c', k: 'databases', u: 'https://coursera.org/verify/B4HDRPZ3XI9O' },
@@ -39,14 +39,11 @@ window.PF = { lab: 0, ready: false };
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
 
   function renderProjects() {
-    var total = PROJECTS.length + MORE.length;
-    $('#stack').innerHTML = PROJECTS.map(function (p, i) {
-      return '<article class="pcard" style="--i:' + i + '"><div class="pcard-in"><div class="pcard-info"><div class="pcard-num mono"><span>' + pad2(i + 1) + ' / ' + pad2(total) + '</span><span>' + esc(p.kind) + '</span></div><div><h3>' + esc(p.title) + '</h3></div><p>' + esc(p.desc) + '</p><div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div><div class="pcard-links"><a class="btn btn--sm" href="' + p.live + '" target="_blank" rel="noopener" data-magnetic data-cursor="Abrir"><span>Ver en vivo</span><svg width="16" height="16"><use href="#ext"/></svg></a>' + (p.src ? '<a class="btn btn--ghost btn--sm" href="' + p.src + '" target="_blank" rel="noopener" data-magnetic data-cursor="Código"><span>Código</span></a>' : '') + '</div></div><a class="pcard-media" href="' + p.live + '" target="_blank" rel="noopener" data-tilt-media data-cursor="Abrir" aria-label="Abrir ' + esc(p.title) + '"><img src="' + p.img + '" alt="Vista previa de ' + esc(p.title) + '" loading="lazy"></a></div></article>';
+    var all = PROJECTS.concat(MORE), total = all.length;
+    $('#stack').innerHTML = all.map(function (p, i) {
+      var arr = '<svg width="16" height="16" aria-hidden="true"><use href="#ext"/></svg>';
+      return '<article class="pj' + (i === 0 ? ' pj--feat' : '') + '"><a class="pj-media" href="' + p.live + '" target="_blank" rel="noopener" data-cursor="Abrir" aria-label="Abrir ' + esc(p.title) + '"><img src="' + p.img + '" alt="Vista previa de ' + esc(p.title) + '" loading="lazy"><span class="pj-n mono">' + pad2(i + 1) + ' / ' + pad2(total) + '</span><span class="pj-go">' + arr + '</span></a><div class="pj-body"><span class="pj-kind mono">' + esc(p.kind) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p><div class="tags">' + p.tags.slice(0, 4).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div><div class="pj-links"><a href="' + p.live + '" target="_blank" rel="noopener" data-cursor="Abrir">Ver en vivo ' + arr + '</a>' + (p.src ? '<a href="' + p.src + '" target="_blank" rel="noopener" data-cursor="Código">Código</a>' : '') + '</div></div></article>';
     }).join('');
-    $('#more').innerHTML = MORE.map(function (p, i) {
-      return '<a class="row" href="' + p.live + '" target="_blank" rel="noopener" data-img="' + p.img + '" data-cursor="Abrir"><span class="mono">' + pad2(PROJECTS.length + i + 1) + '</span><b>' + esc(p.title) + '</b><span class="rt">' + p.tags.slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</span><svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
-    }).join('');
-    $('#moreCount').textContent = pad2(MORE.length) + ' proyectos';
   }
 
   function renderCerts() {
@@ -366,7 +363,7 @@ window.PF = { lab: 0, ready: false };
         el.addEventListener('pointerleave', function () { rx2(0); ry2(0); });
       });
     }
-    $$('.pcard-media,.ccard').forEach(function (el) {
+    $$('.pj,.ccard').forEach(function (el) {
       el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
     });
 
@@ -405,22 +402,8 @@ window.PF = { lab: 0, ready: false };
       });
     });
 
-    var cards = $$('.pcard');
-    cards.forEach(function (c, i) {
-      var inner = $('.pcard-in', c), img = $('img', c);
-      G.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
-      G.from(c, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true } });
-      if (i < cards.length - 1) {
-        G.to(c, { scale: .93, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 82%', end: 'top 14%', scrub: true } });
-        G.to(inner, { '--dim': .62, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 82%', end: 'top 14%', scrub: true } });
-      }
-    });
-    $$('[data-tilt-media]').forEach(function (m) {
-      if (!fine || reduce) return;
-      var rx3 = G.quickTo(m, 'rotationX', { duration: .6, ease: 'power3' }), ry3 = G.quickTo(m, 'rotationY', { duration: .6, ease: 'power3' });
-      G.set(m, { transformPerspective: 900 });
-      m.addEventListener('pointermove', function (e) { var r = m.getBoundingClientRect(); ry3(((e.clientX - r.left) / r.width - .5) * 8); rx3(-((e.clientY - r.top) / r.height - .5) * 8); });
-      m.addEventListener('pointerleave', function () { rx3(0); ry3(0); });
+    $$('.pj').forEach(function (c, i) {
+      G.from(c, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 3) * .07, scrollTrigger: { trigger: c, start: 'top 94%', once: true } });
     });
 
     var fi = $('#floatImg'), fimg = $('img', fi), fx = 0, fy = 0, tx = 0, ty = 0, fshow = false;
