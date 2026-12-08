@@ -19,9 +19,10 @@ function fail() { lab.classList.add('no-gl'); document.querySelectorAll('.sk').f
 function boot() {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: innerWidth >= 900, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { fail(); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.25 : 2));
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(); });
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
