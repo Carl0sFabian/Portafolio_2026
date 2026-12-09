@@ -288,17 +288,17 @@ window.PF = { lab: 0, ready: false };
 
     $('#copy').addEventListener('click', function () {
       var mail = 'fabian.mendoza.quispe@gmail.com';
-      var done = function () { toast('Correo copiado'); };
+      var done = function () { toast(window.PFX ? window.PFX.ui('copied') : 'Correo copiado'); };
       try { navigator.clipboard.writeText(mail).then(done, function () { toast(mail); }); } catch (e) { toast(mail); }
     });
 
     function clock() {
       try {
         var t = new Intl.DateTimeFormat('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Lima' }).format(new Date());
-        $('#clock').textContent = 'Lima, Perú · ' + t + ' (GMT-5)';
+        $('#clock').textContent = (window.PFX ? window.PFX.ui('peru') : 'Lima, Perú · ') + t + ' (GMT-5)';
       } catch (e) {}
     }
-    clock(); setInterval(clock, 30000);
+    clock(); setInterval(clock, 30000); window.PFX && (window.PFX.clock = clock);
   }
 
   function setupGsap(G, ST, lenis) {
@@ -459,9 +459,11 @@ window.PF = { lab: 0, ready: false };
 
     var glyphs = '/_-+*#<>';
     $$('.nav-links a,.soc span,.filters button').forEach(function (el) {
-      var orig = el.textContent, raf = 0;
+      var raf = 0, orig = '';
       el.addEventListener('pointerenter', function () {
         if (reduce) return;
+        var k = el.getAttribute('data-i18n'); orig = (k && window.PFX && window.PFX.t(k)) || (el.dataset.es ? (window.PFX && window.PFX.lang() === 'en' ? el.textContent : el.dataset.es) : el.textContent);
+        if (/[<]/.test(orig)) return;
         var n = 0; cancelAnimationFrame(raf);
         (function step() {
           n += 0.5;
@@ -469,7 +471,7 @@ window.PF = { lab: 0, ready: false };
           if (n < orig.length) raf = requestAnimationFrame(step); else el.textContent = orig;
         })();
       });
-      el.addEventListener('pointerleave', function () { cancelAnimationFrame(raf); el.textContent = orig; });
+      el.addEventListener('pointerleave', function () { cancelAnimationFrame(raf); if (orig) el.textContent = orig; });
     });
 
     var wm = $('#wm');
@@ -494,7 +496,7 @@ window.PF = { lab: 0, ready: false };
       var u = res[0], repos = res[1].filter(function (r) { return !r.fork; });
       var stars = repos.reduce(function (s, r) { return s + r.stargazers_count; }, 0);
       var data = { public_repos: u.public_repos, stars: stars, followers: u.followers, following: u.following };
-      $$('#ghStats b').forEach(function (b) { b.textContent = data[b.dataset.k]; });
+      $$('#ghStats b').forEach(function (b) { if (data[b.dataset.k] != null) { b.textContent = data[b.dataset.k]; b.dataset.live = '1'; } });
       var langs = {};
       repos.forEach(function (r) { if (r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
       var keys = Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; }).slice(0, 6), tot = keys.reduce(function (s, k) { return s + langs[k]; }, 0);
@@ -514,14 +516,14 @@ window.PF = { lab: 0, ready: false };
   }
 
   function boot() {
-    renderProjects(); renderCerts(); setupGithub();
+    renderProjects(); renderCerts(); setupGithub(); if (window.PFX) window.PFX.init();
     setupLoader();
     setupNet();
     setupCursor();
     var G = window.gsap, ST = window.ScrollTrigger, lenis = null;
     if (G && ST) {
       if (window.Lenis && !reduce) {
-        lenis = new window.Lenis({ lerp: .09, wheelMultiplier: .95 });
+        lenis = new window.Lenis({ lerp: .09, wheelMultiplier: .95 }); window.__lenis = lenis;
         lenis.on('scroll', ST.update);
         G.ticker.add(function (t) { lenis.raf(t * 1000); });
         G.ticker.lagSmoothing(0);

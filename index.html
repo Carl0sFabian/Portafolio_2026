@@ -12,6 +12,9 @@
 <meta property="og:title" content="Carlos Fabián Mendoza — Portafolio">
 <meta property="og:description" content="Desarrollo frontend, diseño UX/UI y ciencia de datos.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="icons/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/style.css">
@@ -95,16 +98,17 @@
 <header class="nav" id="nav">
 <a class="nav-brand" href="#inicio" data-nav data-cursor="Inicio"><svg viewBox="-6 -2 770 1048" aria-hidden="true"><use href="#face"/></svg><span>Carlos Fabián</span></a>
 <nav class="nav-links" aria-label="Principal">
-<a href="#sobre-mi" data-nav>Sobre mí</a><a href="#habilidades" data-nav>Habilidades</a><a href="#proyectos" data-nav>Proyectos</a><a href="#certificados" data-nav>Certificados</a><a href="#github" data-nav>GitHub</a><a href="#contacto" data-nav>Contacto</a>
+<a href="#sobre-mi" data-nav data-i18n="nav_about">Sobre mí</a><a href="#habilidades" data-nav data-i18n="nav_skills" data-i18n="sk_h">Habilidades</a><a href="#proyectos" data-nav data-i18n="nav_projects">Proyectos</a><a href="#trayectoria" data-nav data-i18n="nav_path">Trayectoria</a><a href="#certificados" data-nav data-i18n="nav_certs">Certificados</a><a href="#github" data-nav>GitHub</a><a href="#contacto" data-nav data-i18n="nav_contact">Contacto</a>
 </nav>
 <div class="nav-right">
 <button class="icon-btn" id="theme" aria-label="Cambiar tema" data-cursor="Tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<a class="btn btn--sm" href="#contacto" data-nav data-magnetic data-cursor="Hablemos"><span>Escríbeme</span></a>
+<button class="icon-btn lang-btn" id="lang" aria-label="Cambiar idioma / Change language" data-cursor="ES/EN"><b>EN</b></button>
+<a class="btn btn--sm" href="#contacto" data-nav data-magnetic data-cursor="Hablemos"><span data-i18n="nav_cta">Escríbeme</span></a>
 <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
 </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-<a href="#sobre-mi" data-nav>Sobre mí</a><a href="#habilidades" data-nav>Habilidades</a><a href="#proyectos" data-nav>Proyectos</a><a href="#certificados" data-nav>Certificados</a><a href="#github" data-nav>GitHub</a><a href="#contacto" data-nav>Contacto</a>
+<a href="#sobre-mi" data-nav data-i18n="nav_about">Sobre mí</a><a href="#habilidades" data-nav data-i18n="nav_skills" data-i18n="sk_h">Habilidades</a><a href="#proyectos" data-nav data-i18n="nav_projects">Proyectos</a><a href="#trayectoria" data-nav data-i18n="nav_path">Trayectoria</a><a href="#certificados" data-nav data-i18n="nav_certs">Certificados</a><a href="#github" data-nav>GitHub</a><a href="#contacto" data-nav data-i18n="nav_contact">Contacto</a>
 </div>
 
 <main>
@@ -113,13 +117,13 @@
 <div class="hero-glow"></div>
 <div class="wrap hero-in">
 <div>
-<p class="hero-tag mono" data-rise><i></i>Lima, Perú · Ciencias de la Computación</p>
+<p class="hero-tag mono" data-rise data-i18n="hero_tag"><i></i>Lima, Perú · Ciencias de la Computación</p>
 <h1 id="h1" aria-label="Carlos Fabián Mendoza"><span class="ln">Carlos Fabián</span><span class="ln">Mendoza</span></h1>
-<p class="hero-sub" data-rise>Combino fundamentos sólidos de computación con creatividad para <strong>diseñar y construir software eficiente</strong>: interfaces cuidadas, datos que cuentan historias y arquitectura limpia.</p>
+<p class="hero-sub" data-rise data-i18n="hero_sub">Combino fundamentos sólidos de computación con creatividad para <strong>diseñar y construir software eficiente</strong>: interfaces cuidadas, datos que cuentan historias y arquitectura limpia.</p>
 <div class="roles" data-rise><span>&gt;</span><b id="role"></b><i class="caret"></i></div>
 <div class="hero-cta" data-rise>
-<a class="btn" href="#proyectos" data-nav data-magnetic data-cursor="Ver"><span>Ver proyectos</span><svg width="18" height="18"><use href="#ext"/></svg></a>
-<a class="btn btn--ghost" href="#contacto" data-nav data-magnetic data-cursor="Hablemos"><span>Contáctame</span></a>
+<a class="btn" href="#proyectos" data-nav data-magnetic data-cursor="Ver"><span data-i18n="hero_c1">Ver proyectos</span><svg width="18" height="18"><use href="#ext"/></svg></a>
+<a class="btn btn--ghost" href="#contacto" data-nav data-magnetic data-cursor="Hablemos"><span data-i18n="hero_c2">Contáctame</span></a>
 </div>
 </div>
 <div class="face-stage" id="faceStage" data-cursor="¡Clic!">
@@ -138,13 +142,13 @@
 
 <section class="sec" id="sobre-mi">
 <div class="wrap">
-<div class="sec-head"><p class="sec-label mono">01 — Sobre mí</p><h2 class="sec-title" data-split><span class="ln"><span>Código con</span></span><span class="ln"><span>criterio y alma</span></span></h2></div>
+<div class="sec-head"><p class="sec-label mono" data-i18n="l_about">01 — Sobre mí</p><h2 class="sec-title" data-split><span class="ln"><span data-i18n="t_about1">Código con</span></span><span class="ln"><span data-i18n="t_about2">criterio y alma</span></span></h2></div>
 <div class="about-grid">
 <p class="about-text" id="aboutText">Combino fundamentos sólidos de las ciencias de la computación con creatividad para diseñar y construir software eficiente. Más allá de las herramientas o plataformas específicas, me apasiona resolver problemas complejos mediante algoritmos optimizados, una arquitectura limpia y un aprendizaje activo continuo. Mi objetivo es crear soluciones tecnológicas de alto rendimiento que generen un impacto real.</p>
 <div class="stats">
-<div class="stat" data-tilt><b data-count="9">0</b><span>Proyectos publicados</span></div>
-<div class="stat" data-tilt><b data-count="10">0</b><span>Certificados obtenidos</span></div>
-<div class="stat" data-tilt><b data-count="3">0</b><span>Instituciones certificadoras</span></div>
+<div class="stat" data-tilt><b data-count="9">0</b><span data-i18n="st1">Proyectos publicados</span></div>
+<div class="stat" data-tilt><b data-count="10">0</b><span data-i18n="st2">Certificados obtenidos</span></div>
+<div class="stat" data-tilt><b data-count="3">0</b><span data-i18n="st3">Instituciones certificadoras</span></div>
 </div>
 </div>
 </div>
@@ -156,27 +160,37 @@
 <svg class="lab-lines" id="labLines" aria-hidden="true"></svg>
 <div class="scanline" id="scanLine" aria-hidden="true"><span id="scanTxt">Y 0.00</span></div>
 <i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
-<p class="lab-top mono"><i></i>Escaneando habilidades <b id="nodes">0/7</b></p>
-<aside class="panel p-name" id="pName"><h3>Carlos Fabián<br>Mendoza</h3><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="10" r="2.5"/></svg>Perú</small></aside>
-<div class="callouts" id="callouts"><div class="co" data-ay="0.12" data-ax="0" data-side="L"><small>NODO 01</small><b>Habilidades blandas</b><em>Resolución de problemas, pensamiento analítico, colaboración</em></div><div class="co" data-ay="0.5" data-ax="0.1" data-side="R"><small>NODO 02</small><b>Metodologías</b><em>Scrum, desarrollo ágil</em></div><div class="co" data-ay="0.66" data-ax="-0.85" data-side="L"><small>NODO 03</small><b>Herramientas de desarrollo</b><em>Git, GitHub, consumo de APIs REST</em></div><div class="co" data-ay="0.66" data-ax="0.85" data-side="R"><small>NODO 04</small><b>Análisis de datos</b><em>Python/Pandas, SQL, limpieza de datos</em></div><div class="co" data-ay="0.62" data-ax="-0.1" data-side="L"><small>NODO 05</small><b>Ciencias de la computación</b><em>Algoritmos, estructuras de datos, arquitectura de software</em></div><div class="co" data-ay="0.88" data-ax="0.18" data-side="R"><small>NODO 06</small><b>Diseño UX/UI</b><em>Figma, prototipado de alta fidelidad, Design Systems</em></div><div class="co" data-ay="0.95" data-ax="-0.18" data-side="L"><small>NODO 07</small><b>Frontend Development</b><em>HTML5, CSS3, JavaScript</em></div></div>
-<aside class="panel p-skills" id="pSkills"><h4>Habilidades</h4><div class="sg"><div class="sk" data-ay="0.95"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Frontend Development</b><em>HTML5, CSS3, JavaScript</em></div><div class="sk" data-ay="0.88"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Diseño UX/UI</b><em>Figma, prototipado de alta fidelidad, Design Systems</em></div><div class="sk" data-ay="0.62"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Ciencias de la computación</b><em>Algoritmos, estructuras de datos, arquitectura de software</em></div><div class="sk" data-ay="0.66"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Análisis de datos</b><em>Python/Pandas, SQL, limpieza de datos</em></div><div class="sk" data-ay="0.66"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Herramientas de desarrollo</b><em>Git, GitHub, consumo de APIs REST</em></div><div class="sk" data-ay="0.5"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Metodologías</b><em>Scrum, desarrollo ágil</em></div><div class="sk" data-ay="0.12"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b>Habilidades blandas</b><em>Resolución de problemas, pensamiento analítico, colaboración</em></div></div></aside>
+<p class="lab-top mono"><i></i><span data-i18n="lab_scan">Escaneando habilidades</span> <b id="nodes">0/7</b></p>
+<aside class="panel p-name" id="pName"><h3>Carlos Fabián<br>Mendoza</h3><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="peru">Perú</span></small></aside>
+<div class="callouts" id="callouts"><div class="co" data-ay="0.12" data-ax="0" data-side="L"><small data-i18n="nd1">NODO 01</small><b data-i18n="sb1">Habilidades blandas</b><em data-i18n="sd1">Resolución de problemas, pensamiento analítico, colaboración</em></div><div class="co" data-ay="0.5" data-ax="0.1" data-side="R"><small data-i18n="nd2">NODO 02</small><b data-i18n="sb2">Metodologías</b><em data-i18n="sd2">Scrum, desarrollo ágil</em></div><div class="co" data-ay="0.66" data-ax="-0.85" data-side="L"><small data-i18n="nd3">NODO 03</small><b data-i18n="sb3">Herramientas de desarrollo</b><em data-i18n="sd3">Git, GitHub, consumo de APIs REST</em></div><div class="co" data-ay="0.66" data-ax="0.85" data-side="R"><small data-i18n="nd4">NODO 04</small><b data-i18n="sb4">Análisis de datos</b><em data-i18n="sd4">Python/Pandas, SQL, limpieza de datos</em></div><div class="co" data-ay="0.62" data-ax="-0.1" data-side="L"><small data-i18n="nd5">NODO 05</small><b data-i18n="sb5">Ciencias de la computación</b><em data-i18n="sd5">Algoritmos, estructuras de datos, arquitectura de software</em></div><div class="co" data-ay="0.88" data-ax="0.18" data-side="R"><small data-i18n="nd6">NODO 06</small><b data-i18n="sb6">Diseño UX/UI</b><em data-i18n="sd6">Figma, prototipado de alta fidelidad, Design Systems</em></div><div class="co" data-ay="0.95" data-ax="-0.18" data-side="L"><small data-i18n="nd7">NODO 07</small><b data-i18n="sb7">Frontend Development</b><em data-i18n="sd7">HTML5, CSS3, JavaScript</em></div></div>
+<aside class="panel p-skills" id="pSkills"><h4 data-i18n="nav_skills">Habilidades</h4><div class="sg"><div class="sk" data-ay="0.95"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb7">Frontend Development</b><em data-i18n="sd7">HTML5, CSS3, JavaScript</em></div><div class="sk" data-ay="0.88"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb6">Diseño UX/UI</b><em data-i18n="sd6">Figma, prototipado de alta fidelidad, Design Systems</em></div><div class="sk" data-ay="0.62"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb5">Ciencias de la computación</b><em data-i18n="sd5">Algoritmos, estructuras de datos, arquitectura de software</em></div><div class="sk" data-ay="0.66"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb4">Análisis de datos</b><em data-i18n="sd4">Python/Pandas, SQL, limpieza de datos</em></div><div class="sk" data-ay="0.66"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb3">Herramientas de desarrollo</b><em data-i18n="sd3">Git, GitHub, consumo de APIs REST</em></div><div class="sk" data-ay="0.5"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb2">Metodologías</b><em data-i18n="sd2">Scrum, desarrollo ágil</em></div><div class="sk" data-ay="0.12"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b data-i18n="sb1">Habilidades blandas</b><em data-i18n="sd1">Resolución de problemas, pensamiento analítico, colaboración</em></div></div></aside>
 <div class="mcard" id="mCard" aria-live="polite"><small id="mIdx">NODO 00</small><b id="mTitle">Inicia el escaneo</b><em id="mDesc">Desliza hacia abajo para analizar cada habilidad.</em><div class="mdots" id="mDots"></div></div>
 <div class="counter" id="labCount">000</div>
-<p class="lab-hint mono">Desplázate para escanear ↓</p>
+<p class="lab-hint mono" data-i18n="lab_hint">Desplázate para escanear ↓</p>
 </div>
 </section>
 
 <section class="sec proj" id="proyectos">
 <div class="wrap">
-<div class="sec-head"><p class="sec-label mono">02 — Proyectos</p><h2 class="sec-title" data-split><span class="ln"><span>Cosas que he</span></span><span class="ln"><span>construido</span></span></h2></div>
+<div class="sec-head"><p class="sec-label mono" data-i18n="l_proj">02 — Proyectos</p><h2 class="sec-title" data-split><span class="ln"><span data-i18n="t_proj1">Cosas que he</span></span><span class="ln"><span data-i18n="t_proj2">construido</span></span></h2></div>
 <div class="stack" id="stack"></div>
 </div>
 </section>
 <div class="float-img" id="floatImg"><img alt="" src=""></div>
 
+<section class="sec path" id="trayectoria">
+<div class="wrap">
+<div class="sec-head"><p class="sec-label mono" data-i18n="l_path">03 — Trayectoria</p><h2 class="sec-title" data-split><span class="ln"><span data-i18n="t_path1">De la teoría</span></span><span class="ln"><span class="o" data-i18n="t_path2">a la práctica</span></span></h2></div>
+<div class="path-grid">
+<ol class="tl" id="timeline"></ol>
+<div class="stackbox" id="stackbox"></div>
+</div>
+</div>
+</section>
+
 <section class="sec certs" id="certificados">
 <div class="wrap">
-<div class="sec-head"><p class="sec-label mono">03 — Certificados</p><h2 class="sec-title" data-split><span class="ln"><span>Siempre</span></span><span class="ln"><span>aprendiendo</span></span></h2></div>
+<div class="sec-head"><p class="sec-label mono" data-i18n="l_cert">04 — Certificados</p><h2 class="sec-title" data-split><span class="ln"><span data-i18n="t_cert1">Siempre</span></span><span class="ln"><span data-i18n="t_cert2">aprendiendo</span></span></h2></div>
 <div class="filters" id="filters" role="tablist"></div>
 <div class="cgrid" id="cgrid"></div>
 </div>
@@ -184,34 +198,35 @@
 
 <section class="sec gh" id="github">
 <div class="wrap">
-<div class="sec-head"><p class="sec-label mono">04 — GitHub</p><h2 class="sec-title" data-split><span class="ln"><span>Código en</span></span><span class="ln"><span class="o">movimiento</span></span></h2></div>
+<div class="sec-head"><p class="sec-label mono" data-i18n="l_gh">05 — GitHub</p><h2 class="sec-title" data-split><span class="ln"><span data-i18n="t_gh1">Código en</span></span><span class="ln"><span class="o" data-i18n="t_gh2">movimiento</span></span></h2></div>
 <div class="gh-stats" id="ghStats">
 <div class="gh-t"><b data-k="public_repos">—</b><small>Repositorios</small></div>
 <div class="gh-t"><b data-k="stars">—</b><small>Estrellas</small></div>
 <div class="gh-t"><b data-k="followers">—</b><small>Seguidores</small></div>
-<div class="gh-t"><b data-k="following">—</b><small>Siguiendo</small></div>
+<div class="gh-t"><b data-k="contributions">—</b><small>Contribuciones</small></div>
 </div>
-<div class="gh-lang" id="ghLang" hidden><div class="gh-bar" id="ghBar"></div><ul id="ghLegend"></ul></div>
+<div class="gh-heat"><p class="mono gh-ht" id="ghHeatT"></p><div id="ghHeat"></div></div>
+<div class="gh-lang" id="ghLang" hidden><p class="mono gh-ht" id="ghLangT"></p><div class="gh-bar" id="ghBar"></div><ul id="ghLegend"></ul></div>
 <div class="gh-repos" id="ghRepos"></div>
-<a class="btn" href="https://github.com/Carl0sFabian" target="_blank" rel="noopener" data-magnetic data-cursor="Abrir"><span>Ver perfil en GitHub ↗</span></a>
+<a class="btn" href="https://github.com/Carl0sFabian" target="_blank" rel="noopener" data-magnetic data-cursor="Abrir"><span data-i18n="gh_btn">Ver perfil en GitHub ↗</span></a>
 </div>
 </section>
 
 <section class="contact" id="contacto">
 <div class="wrap">
-<p class="sec-label mono" style="margin-bottom:34px">05 — Contacto</p>
+<p class="sec-label mono" style="margin-bottom:34px" data-i18n="l_ct">06 — Contacto</p>
 <div class="ct-grid">
 <div class="ct-main">
-<h2 data-split><span class="ln"><span>¿Hacemos algo</span></span><span class="ln"><span class="o">increíble?</span></span></h2>
-<p class="ct-lead">Si tienes una idea, un proyecto o una oportunidad, escríbeme. Me encantará escuchar de qué se trata.</p>
-<p class="ct-status mono"><i></i>Abierto a nuevos proyectos</p>
+<h2 data-split><span class="ln"><span data-i18n="t_ct1">¿Hacemos algo</span></span><span class="ln"><span class="o" data-i18n="t_ct2">increíble?</span></span></h2>
+<p class="ct-lead" data-i18n="ct_lead">Si tienes una idea, un proyecto o una oportunidad, escríbeme. Me encantará escuchar de qué se trata.</p>
+<p class="ct-status mono" data-i18n="ct_status"><i></i>Abierto a nuevos proyectos</p>
 </div>
 <div class="ct-card">
-<small class="mono">Escríbeme a</small>
+<small class="mono" data-i18n="ct_to">Escríbeme a</small>
 <a class="ct-mail" href="mailto:fabian.mendoza.quispe@gmail.com" data-cursor="Escribir">fabian.mendoza.quispe@gmail.com</a>
 <div class="ct-actions">
-<a class="btn" href="mailto:fabian.mendoza.quispe@gmail.com" data-magnetic data-cursor="Escribir"><span>Enviar correo</span><svg width="16" height="16"><use href="#ext"/></svg></a>
-<button class="btn btn--ghost" id="copy" data-magnetic data-cursor="Copiar"><span>Copiar correo</span></button>
+<a class="btn" href="mailto:fabian.mendoza.quispe@gmail.com" data-magnetic data-cursor="Escribir"><span data-i18n="ct_send">Enviar correo</span><svg width="16" height="16"><use href="#ext"/></svg></a>
+<button class="btn btn--ghost" id="copy" data-magnetic data-cursor="Copiar"><span data-i18n="ct_copy">Copiar correo</span></button>
 </div>
 <div class="ct-soc">
 <a href="https://github.com/Carl0sFabian" target="_blank" rel="noopener" data-cursor="Abrir"><small class="mono">GitHub</small><b>@Carl0sFabian</b><svg width="18" height="18"><use href="#ext"/></svg></a>
@@ -221,17 +236,28 @@
 </div>
 </div>
 <div class="wordmark" id="wm" aria-hidden="true"><span class="ln">Carlos Fabián</span></div>
-<div class="foot mono"><span>© 2026 Carlos Fabián Mendoza</span><span id="clock">Lima, Perú</span><a href="#inicio" data-nav data-cursor="Subir">Volver arriba ↑</a></div>
+<div class="foot mono"><span>© 2026 Carlos Fabián Mendoza</span><span id="clock">Lima, Perú</span><a href="#inicio" data-nav data-cursor="Subir" data-i18n="back_top">Volver arriba ↑</a></div>
 </div>
 </section>
 </main>
+<div class="case" id="case" hidden aria-hidden="true">
+<div class="case-bg" data-case-close></div>
+<article class="case-panel" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+<button class="case-x" data-case-close aria-label="Cerrar">✕</button>
+<div class="case-in" id="caseIn"></div>
+</article>
+</div>
 <div class="toast" id="toast" role="status">Correo copiado</div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="src/data.js"></script>
+<script src="src/en.js"></script>
+<script src="src/extra.js"></script>
 <script src="src/app.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script type="module" src="src/avatar.js"></script>
 </body>
 </html>

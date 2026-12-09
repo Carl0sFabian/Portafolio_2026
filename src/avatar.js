@@ -210,6 +210,9 @@ function boot() {
     return { el, g, path, dot, ring, t, d, idx, ay: +el.dataset.ay, ax: +el.dataset.ax, side: el.dataset.side, y: 0, ty: 0, sx: 0, sy: 0, anchor: new THREE.Object3D(), on: false, h: 80, w: 280 };
   });
   callouts.forEach((c) => stage.add(c.anchor));
+  const isEn = () => document.documentElement.lang === 'en';
+  window.PF = window.PF || {};
+  window.PF.relang = () => { callouts.forEach((c) => { c.t = c.el.querySelector('b').textContent; c.d = c.el.querySelector('em').textContent; c.idx = c.el.querySelector('small').textContent; }); mCard.dataset.i = '-9'; };
   const mobileItems = Array.from(document.querySelectorAll('.sk'));
   mDots.innerHTML = callouts.map(() => '<i></i>').join('');
 
@@ -297,9 +300,9 @@ function boot() {
       const idx = latest ? callouts.indexOf(latest) : -1;
       if (mCard.dataset.i !== String(idx)) {
         mCard.dataset.i = idx;
-        mIdx.textContent = latest ? latest.idx + ' / 07' : 'NODO 00 / 07';
-        mTitle.textContent = latest ? latest.t : 'Inicia el escaneo';
-        mDesc.textContent = latest ? latest.d : 'Desliza hacia abajo para analizar cada habilidad.';
+        mIdx.textContent = latest ? latest.idx + ' / 07' : (isEn() ? 'NODE 00 / 07' : 'NODO 00 / 07');
+        mTitle.textContent = latest ? latest.t : (isEn() ? 'Start the scan' : 'Inicia el escaneo');
+        mDesc.textContent = latest ? latest.d : (isEn() ? 'Scroll down to analyze each skill.' : 'Desliza hacia abajo para analizar cada habilidad.');
       }
       Array.from(mDots.children).forEach((d, i) => d.classList.toggle('on', callouts[i].on));
       return;
