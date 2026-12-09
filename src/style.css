@@ -401,3 +401,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .case-k{display:block;padding-top:6px}.case-in{clear:both}
 @media(max-width:560px){.nav>.btn--sm,.nav .btn--sm[href="#contacto"]{display:none}.nav .brand span,.nav .brand b{white-space:nowrap}}
 .gh-off .gh-stats{display:grid}
+.case-panel{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.pj-links{flex-wrap:nowrap;gap:10px;justify-content:space-between}
+.pj-links>*{white-space:nowrap;flex:0 0 auto}
+.pj-case{font-size:.8rem;padding:6px 12px}
+.pj-links a{font-size:.82rem;gap:5px}
+@media(max-width:420px){.pj-links{gap:8px}.pj-case{font-size:.76rem;padding:6px 10px}.pj-links a{font-size:.78rem}}
