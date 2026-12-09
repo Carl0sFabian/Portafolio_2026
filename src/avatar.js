@@ -270,6 +270,8 @@ function boot() {
 
   function layoutCallouts(scanY) {
     const desktop = CW >= 900;
+    const cmp = desktop && CH < 800;
+    if (lab.classList.contains('compact') !== cmp) { lab.classList.toggle('compact', cmp); callouts.forEach((c) => { c.h = c.el.offsetHeight || 80; }); }
     const px = Math.max(16, CW * 0.05);
     let unlocked = 0;
     const sides = { L: [], R: [] };
@@ -309,7 +311,7 @@ function boot() {
     }
     ['L', 'R'].forEach((s) => {
       const list = sides[s].sort((a, b) => a.sy - b.sy);
-      let minY = s === 'L' ? 292 : 150;
+      const pn = document.getElementById('pName'); let minY = s === 'L' ? (pn && pn.offsetParent ? Math.ceil(pn.getBoundingClientRect().bottom - linesSvg.getBoundingClientRect().top + 16) : 150) : 150;
       list.forEach((c) => { c.ty = Math.max(minY, c.sy - c.h / 2); minY = c.ty + c.h + 14; });
       const last = list[list.length - 1];
       if (last) {
