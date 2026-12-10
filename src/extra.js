@@ -51,7 +51,7 @@
     ['Diseño y herramientas', ['Figma', 'Git · GitHub', 'Vercel', 'Scrum', 'REST APIs', 'Cisco Packet Tracer']]
   ];
   var STACK_EN = ['Frontend', 'Backend', 'Data & AI', 'Design & tools'];
-  var TAGN = { next: 'Next.js', react: 'React', typescript: 'TypeScript', postgresql: 'PostgreSQL', angular: 'Angular', java: 'Java', python: 'Python', flask: 'Flask', tensorflow: 'TensorFlow', 'scikit-learn': 'scikit-learn', javascript: 'JavaScript', html: 'HTML', css: 'CSS', php: 'PHP', cisco: 'Cisco', node: 'Node.js' };
+  var TAGN = { next: 'Next.js', react: 'React', typescript: 'TypeScript', postgresql: 'PostgreSQL', angular: 'Angular', java: 'Java', python: 'Python', flask: 'Flask', tensorflow: 'TensorFlow', 'scikit-learn': 'scikit-learn', javascript: 'JavaScript', html: 'HTML', css: 'CSS', php: 'PHP', cisco: 'Cisco', node: 'Node.js', ionic: 'Ionic', firebase: 'Firebase', capacitor: 'Capacitor' };
   var ES = {}, EN = window.PF_EN_UI || {};
 
   var T = function (k) { return UI[lang][k]; };
