@@ -89,7 +89,7 @@
     var L = d[lang] || d.es, root = $('#case'), box = $('#caseIn');
     var imgs = '';
     for (var k = 0; k < d.n; k++) {
-      imgs += '<figure><img src="img/p/' + IDS[i] + '/' + IDS[i] + '-' + k + '.webp" alt="' + esc(L.c[k] || d.title) + '" loading="lazy"><figcaption>' + esc(L.c[k] || '') + '</figcaption></figure>';
+      imgs += '<figure><img src="img/p/' + IDS[i] + '/' + IDS[i] + '-' + k + '.webp?v=2" alt="' + esc(L.c[k] || d.title) + '" loading="lazy"><figcaption>' + esc(L.c[k] || '') + '</figcaption></figure>';
     }
     var arr = '<svg width="16" height="16" aria-hidden="true"><use href="#ext"/></svg>';
     var kindEl = $$('#stack .pj')[i] && $('.pj-kind', $$('#stack .pj')[i]);
